@@ -70,9 +70,42 @@ GEMINI_API_KEY=your_api_key_here
 GEMINI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
 GEMINI_MODEL=gemini-2.0-flash
 ```
+### 5. conftest.py
+
+#### Purpose
+Centralized location for shared pytest fixtures and configuration.
+
+#### Key Features
+- **Shared Fixtures:** Define fixtures once, use across all test files
+- **Auto-Discovery:** Automatically loaded by pytest
+- **Scope Control:** Fixtures can have function, module, or session scope
+- **No Imports Needed:** Fixtures available in all test files without explicit imports
+
+#### Common Fixtures
+```python
+@pytest.fixture
+def client():
+    """Shared TestClient for API testing"""
+    return TestClient(app)
+
+@pytest.fixture
+def sample_data():
+    """Reusable test data"""
+    return {"prompt": "What is AI?"}
+
+@pytest.fixture
+def mock_llm_response():
+    """Mock LLM API responses"""
+    return "Mocked AI response"
+```
+
+### Benefits
+- Eliminates code duplication across test files
+- Centralizes test setup and teardown logic
+- Improves test maintainability
 
 ---
-### 5. pytest.ini Configuration
+### 6. pytest.ini Configuration
 
 #### Test Markers
 
