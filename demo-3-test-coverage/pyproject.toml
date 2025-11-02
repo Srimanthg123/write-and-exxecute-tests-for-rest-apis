@@ -1,0 +1,15 @@
+[project]
+name = "test-coverage"
+version = "0.1.0"
+description = "FastAPI application with comprehensive test coverage"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.119.0",
+    "openai>=2.3.0",
+    "pytest>=8.4.2",
+    "pytest-cov>=6.0.0",
+    "python-dotenv>=1.1.1",
+    "slowapi>=0.1.9",
+    "uvicorn>=0.30.0",
+]
