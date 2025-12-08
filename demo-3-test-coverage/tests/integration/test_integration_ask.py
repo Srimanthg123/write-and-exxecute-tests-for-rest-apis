@@ -3,7 +3,7 @@
 import time
 import pytest
 
-RATE_LIMIT = 2
+RATE_LIMIT = 1
 
 
 @pytest.mark.integration

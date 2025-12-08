@@ -12,7 +12,7 @@ load_dotenv()
 
 api_key = os.getenv("GEMINI_API_KEY")
 base_url = os.getenv("GEMINI_BASE_URL")
-model = os.getenv("GEMINI_MODEL")
+model = os.getenv("GEMINI_MODEL_NAME")
 client = OpenAI(api_key=api_key, base_url=base_url)
 
 limiter = Limiter(key_func=get_remote_address)
@@ -20,9 +20,9 @@ router = APIRouter()
 
 
 @router.post("/ask", response_model=AnswerResponse)
-@limiter.limit("2/minute")
+@limiter.limit("1/minute")
 def ask_ai(request: Request, question: QueryRequest):
-    """Ask a question to the AI (Rate limit: 2/minute)"""
+    """Ask a question to the AI (Rate limit: 1/minute)"""
     try:
         response = client.chat.completions.create(
             model=model,

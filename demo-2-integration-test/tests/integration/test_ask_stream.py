@@ -5,7 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 from app.main import app
 
-RATE_LIMIT = 2
+RATE_LIMIT = 1 # This is the rate limit for the streaming endpoint 
 
 
 @pytest.fixture

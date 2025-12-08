@@ -3,7 +3,7 @@
 import time
 import pytest
 
-RATE_LIMIT = 2
+RATE_LIMIT = 1 # This is the rate limit for the streaming endpoint 
 
 
 @pytest.mark.integration

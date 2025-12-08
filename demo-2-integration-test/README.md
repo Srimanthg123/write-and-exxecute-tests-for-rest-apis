@@ -114,13 +114,13 @@ uv add fastapi uvicorn openai python-dotenv slowapi pytest httpx
 
 Change the filename from `.envbackup` to `.env`, and include the appropriate keys within it.
 
-```env
-GEMINI_API_KEY=your_real_api_key_here
-GEMINI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
-GEMINI_MODEL=gemini-2.0-flash
-```
 
-**Important**: Integration tests require a valid API key!
+```bash
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+GEMINI_MODEL_NAME=gemini-2.5-flash
+```
+**Note**: The GEMINI_MODEL value can be updated to any supported model. Model names may change over time, so always refer to the latest options in Google’s documentation.
 
 ---
 

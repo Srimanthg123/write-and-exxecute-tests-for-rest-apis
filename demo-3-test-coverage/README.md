@@ -63,13 +63,18 @@ uv add fastapi uvicorn openai python-dotenv slowapi pytest pytest-cov httpx
 
 ### 4. Configure Environment Variables
 
-Create `.env` file:
 
-```env
-GEMINI_API_KEY=your_api_key_here
+Change the filename from `.envbackup` to `.env`, and include the appropriate keys within it.
+
+
+```bash
+GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
-GEMINI_MODEL=gemini-2.0-flash
+GEMINI_MODEL_NAME=gemini-2.5-flash
 ```
+**Note**: The GEMINI_MODEL value can be updated to any supported model. Model names may change over time, so always refer to the latest options in Google’s documentation.
+
+---
 ### 5. conftest.py
 
 #### Purpose
@@ -165,6 +170,8 @@ uv run uvicorn app.main:app --reload --port 8000
 ---
 
 ## Running Tests
+
+> **Note:** Test cases may take 4-5 minutes to complete depending on your internet connectivity.
 
 ### Run All Tests
 

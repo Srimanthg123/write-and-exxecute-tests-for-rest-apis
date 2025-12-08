@@ -46,5 +46,5 @@ def api_client(request):
     stream_routes.limiter.enabled = original_stream_enabled
 
 
-RATE_LIMIT = 2
+RATE_LIMIT = 1
 
